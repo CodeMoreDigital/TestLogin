@@ -1,0 +1,21 @@
+﻿@page \"/\"
+@attribute [Authorize]
+
+<PageTitle>Inicio</PageTitle>
+
+<h3>Bienvenido @context.User.Identity?.Name</h3>
+
+<p>Solo puedes ver esto si has iniciado sesiÃ³n âœ…</p>
+
+<button @onclick=\"Logout\">Cerrar SesiÃ³n</button>
+
+@code {
+    [Inject] AuthService AuthService { get; set; } = default!;
+    [Inject] NavigationManager Nav { get; set; } = default!;
+
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+        Nav.NavigateTo(\"Identity/Account/Login\");
+    }
+}
